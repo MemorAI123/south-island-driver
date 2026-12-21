@@ -1,10 +1,22 @@
 # 南岛自驾 · South Island Drive
 
-**[在线驾驶](https://memorai123.github.io/south-island-driver/)**　·　[新手备忘录](https://memorai123.github.io/south-island-driver/memo.html)　·　[打印版 PDF](https://memorai123.github.io/south-island-driver/memo.pdf)
+**去新西兰南岛自驾，第一段路先在家开。**
 
-一款中文第一人称 3D 驾驶练习模拟器。驾驶位在右侧，路线按靠左行驶设计。8 条压缩路线共 16.4 公里，可选 32 个起点。另有 10 段行前练习、9 段专项练习、3 种停车训练、两阶段模拟路考和可按编号重开的随机综合路线。
+**[在线驾驶](https://memorai123.github.io/south-island-driver/)**　·　[下载电脑离线版 ZIP](https://memorai123.github.io/south-island-driver/south-island-driver-offline.zip)　·　[新手备忘录](https://memorai123.github.io/south-island-driver/memo.html)　·　[打印版 PDF](https://memorai123.github.io/south-island-driver/memo.pdf)
 
-**离线打开**　双击同一文件夹里的 [南岛自驾模拟器.html](./南岛自驾模拟器.html)，用支持 WebGL 2 的桌面版 Edge 或 Chrome 打开。HTML 内含代码、模型、贴图生成器和声音合成器，单独复制这个文件就能带走。无需注册或安装运行环境。画面无法启动时，请检查浏览器的硬件加速。
+**第一次开右舵车？** 选「练习模式 → 右舵入门」，从基督城机场取车开始。先练转弯后靠左行驶，再沿普卡基湖岸与房车会车。到了哈斯特山口，单车道桥两头都有车，谁该先走？熟悉后，挑战一条全程无提示的随机路线，开完再看复盘。
+
+**开了多年车，准备在新西兰考驾照？** *“At the roundabout, take the third exit.”* 听懂了「第三个出口」，还得把握好打灯时机。打开「路考模式」，先配合中文提示练习，再试着只听英文口令。结束后查看中文复盘，看看自己变道前有没有转头查盲区，起步前有没有提前打灯。
+
+> **拿到新西兰驾照，可以办「国际驾照」吗？**
+>
+> 年满 **18 岁**，持有 **有效的新西兰正式驾照（Full Licence）**，可向[新西兰汽车协会（AA）](https://www.aa.co.nz/drivers/driver-licences/driving-permits-for-driving-overseas/)申领 **国际驾驶许可证（IDP）**。学习驾照和限制驾照不符合申请条件。出行前请确认目的地是否认可该许可，使用时[须同时携带新西兰驾照原件](https://www.nzta.govt.nz/driving-skills/safe-driving-habits/kiwis-overseas)。
+
+[![游戏截图，坐在右侧驾驶座，沿普卡基湖畔的左侧车道驶向雪山。点击开始驾驶](./试驾记录/靠左行驶画面.png)](https://memorai123.github.io/south-island-driver/)
+
+这款中文第一人称 3D 模拟器提供 8 条南岛模拟路线、32 个起点、10 段行前练习、9 段专项练习和 3 种停车训练。路线压缩后共 16.4 公里。两阶段模拟路考参考新西兰限制驾照路考结构，成绩仅供练习。随机综合路线可按编号重开。
+
+**离线打开**　解压下载的 ZIP，双击「南岛自驾模拟器.html」，用支持 WebGL 2 的桌面版 Edge 或 Chrome 打开。游戏和英文口令已内置，无需注册或安装。画面无法启动时，请检查浏览器的硬件加速。
 
 **新手备忘录**　点击路考、练习设置或暂停菜单里的「新手备忘录」。返回后会保留原来的选项。另有适合手机阅读的[单独网页版](./新西兰南岛自驾新手备忘录.html)和[两页 A4 打印版](./output/pdf/新西兰南岛自驾新手备忘录.pdf)。请在行前或安全停车后查看。
 
