@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230d222b'/%3E%3Cpath d='M4 29 15 9l7 12 5-7 9 15H4Z' fill='none' stroke='%2376f4d4' stroke-width='3'/%3E%3C/svg%3E">
+<title>南岛自驾 · South Island Drive</title>
+<style>/* CSS */</style>
+</head>
+<body>
+<canvas id="road" aria-label="新西兰南岛右舵驾驶舱，按 Y 设置路考，按 M 设置练习"></canvas>
+<canvas id="rain"></canvas>
+<div id="horizon"></div>
+<div id="hud">
+  <header>
+    <div id="startBrand" class="glass"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 27 16 7l7 10 5-7 11 17h-9M9 27h-6M11 15l4 3 4-4M24 30C11 27 27 23 21 21M9 36c6-7 26 0 15-6"/></svg><div>南岛自驾<small>SOUTH ISLAND DRIVE</small></div></div>
+    <button id="routes" class="glass" title="出发设置" hidden>
+      <svg class="logo" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 27 16 7l7 10 5-7 11 17h-9M9 27h-6M11 15l4 3 4-4M24 30C11 27 27 23 21 21M9 36c6-7 26 0 15-6"/>
+      </svg>
+      <span class="routeInfo"><b id="place"></b><small id="subtitle"></small></span>
+      <i data-i="down"></i><span id="bar"></span>
+    </button>
+    <nav class="glass">
+      <button id="weather" title="切换天气"><i></i><span></span></button>
+      <b class="vl"></b>
+      <button id="repeatVoice" title="重听英文口令 (O)" aria-label="重听英文口令" aria-keyshortcuts="O" hidden><i data-i="listen"></i><span>EN</span></button>
+      <button id="sound" title="声音"></button>
+      <button id="help" title="驾驶设置与按键 (H)" data-i="help"></button>
+      <button id="full" title="全屏 (F)" data-i="full"></button>
+      <button id="pause" title="暂停 (P)" data-i="pause"></button>
+    </nav>
+  </header>
+  <div id="driveStatus">
+    <button id="demoFlag" class="glass" hidden>演示中　·　接管驾驶</button>
+    <span class="glass" id="points"></span>
+    <button id="checkBack" hidden class="glass" title="看内后视镜，再按回正 (X)" aria-pressed="false"><i data-i="mirror"></i><span>看后车</span><kbd>X</kbd></button>
+    <span id="mobileNav" class="glass"></span>
+    <aside class="glass" id="actionTimers" hidden aria-label="转向灯及停车计时"></aside>
+    <aside id="placement" class="glass" hidden aria-label="左侧车道与驾驶位示意">
+      <svg viewBox="0 0 142 82" aria-hidden="true">
+        <path d="M13 0V82H71V0Z" fill="#22434a"/>
+        <path d="M13 0V82M129 0V82" stroke="#b0bcc2" stroke-width="2"/>
+        <path d="M71 0V82" stroke="#f3f6ec" stroke-width="2.5" stroke-dasharray="13 9"/>
+        <path d="M100 18V64M91 54L100 64 109 54" fill="none" stroke="#91a3ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="myPosition">
+          <rect x="-14.4" y="-33.9" width="28.8" height="67.8" rx="7" fill="currentColor"/>
+          <path d="M-11 -17Q0 -21 11 -17V-2H-11ZM-10 19H10L11 25H-11Z" fill="#142830"/>
+          <circle cx="6" cy="-10" r="3.6" fill="#fcecb2"/>
+          <path d="M-10 -29h5M5 -29h5" stroke="white" stroke-width="2.8"/>
+        </g>
+      </svg>
+      <b id="placementText"></b>
+    </aside>
+  </div>
+  <button id="parkAssist" class="glass" data-key="KeyU" aria-pressed="false" hidden>
+    <kbd>U</kbd><span><b>按住辅助泊车</b><small id="parkStep"></small></span>
+  </button>
+  <aside id="parkingHUD" class="glass" hidden>
+    <div class="plateLine"><canvas width="512" height="512" class="plate"></canvas><div class="plateInfo"></div></div>
+    <div class="parkingMeters"><canvas class="birds" width="184" height="274" aria-label="车身与路缘相对位置"></canvas>
+      <div><b class="gear"></b><small>距路缘</small><b class="kerb"></b><small>车身偏角</small><b class="angle"></b><small>前车 / 后车</small><b class="front"></b><b class="back"></b></div></div>
+    <div class="parkHint"><kbd>Shift</kbd> 缓行　<kbd>V</kbd> 换挡</div>
+  </aside>
+  <button id="rearDetail" hidden aria-label="结束看镜，回到前方">
+    <kbd id="returnKey">X</kbd><span id="mirrorAction">再按回正</span>
+    <span id="rearNumbers"><b id="rearLabel"></b><span id="rearSpeed"></span><span id="rearGain"></span></span>
+  </button>
+  <div id="voiceIssue" role="alert" hidden>英文播报未能播放，已显示中文口令。点 ↻ 重试。</div>
+  <div id="instruction" hidden role="status"></div>
+  <div id="notify" hidden></div>
+  <div id="examErrors" hidden role="status" aria-live="polite"></div>
+  <div id="launch" aria-label="选择驾驶模式">
+    <button id="examIntro" class="glass" aria-label="路考模式" title="路考模式 (Y)">
+      <i data-i="exam"></i><span>路考模式<small>分阶段考核与复盘</small></span><kbd>Y</kbd>
+    </button>
+    <button id="practiceIntro" class="glass" aria-label="练习模式" title="练习模式 (M)">
+      <i data-i="trip"></i><span>练习模式<small>路线、专项与停车</small></span><kbd>M</kbd>
+    </button>
+    <p>右舵靠左行驶　·　出发前可自定义设置</p>
+  </div>
+  <button id="quick" hidden class="glass" title="切换驾驶辅助"></button>
+  <div id="mirrorControls">
+    <button data-key="KeyZ">左镜</button><button data-key="KeyX">内镜</button><button data-key="KeyC">右镜</button>
+    <button data-key="KeyJ">左看</button><button data-key="KeyK">回头</button><button data-key="KeyL">右看</button>
+    <button data-key="KeyV">D/R</button><button data-key="ShiftLeft">缓行</button><button data-key="Space">驻车</button>
+  </div>
+  <div id="controls">
+    <div><button data-key="ArrowLeft">←</button><button data-key="ArrowRight">→</button></div>
+    <div><button data-key="KeyQ">左灯</button><button data-key="KeyE">右灯</button></div>
+    <div><button data-key="KeyB">轻刹</button><button data-key="ArrowDown">刹车</button><button data-key="ArrowUp">油门</button></div>
+  </div>
+</div>
+<div id="curtain" hidden></div>
+<div id="shade" hidden>
+  <section role="dialog" aria-modal="true" aria-label="驾驶菜单" id="card"></section>
+</div>
+<div id="loading">
+  <svg width="70" height="65" viewBox="0 0 42 42" fill="none" stroke="#68ebcf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 27 16 7l7 10 5-7 11 17h-9M11 15l4 3 4-4M24 30C11 27 27 23 21 21M9 36c6-7 26 0 15-6"/></svg>
+  <h1>南岛自驾</h1><p id="loadText">正在准备山路和车辆…</p>
+</div>
+<noscript>请在支持 JavaScript 和 WebGL 2 的浏览器中打开。</noscript>
+<script>/* JS */</script>
+<!-- licenses -->
+</body></html>

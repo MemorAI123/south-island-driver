@@ -1,0 +1,64 @@
+/* Shared layout for the in-car reference, offline reading and two A4 sheets. */
+.nzDocument { margin:0; background:#e6efee; color:#132f3c; font-family:"Segoe UI","Microsoft YaHei",sans-serif }
+.nzToolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:18px auto; padding:0 12px; width:min(100%,210mm); max-width:100%; box-sizing:border-box; color:#38605f; font-size:14px }
+.nzToolbar button { border:0; padding:9px 15px; background:#0a6057; color:white; border-radius:7px; font:inherit; cursor:pointer }
+.nzMemo { font:15px/1.68 "Segoe UI","Microsoft YaHei",sans-serif; color:#173746; text-align:left; user-select:text; overflow-wrap:anywhere; letter-spacing:0 }
+.nzMemo * { box-sizing:border-box }
+.nzSheet { display:flex; flex-direction:column; width:min(100%,210mm); margin:16px auto; background:#fff; padding:clamp(16px,5.4vw,48px); box-shadow:0 5px 24px #12352f12; border-radius:12px; break-after:page }
+.nzSheet:last-child { break-after:auto }
+.nzKicker { display:flex; justify-content:space-between; gap:5px; align-items:center; font-size:.84em; letter-spacing:.09em; font-weight:700; color:#096a61; border-top:4px solid #10776c; padding-top:10px }
+.nzKicker span:last-child { white-space:nowrap; font:700 .97em "Segoe UI",sans-serif; letter-spacing:.035em }
+.nzMemo .nzSheet .nzTitle { font-size:1.96em; line-height:1.35; color:#123644; font-weight:750; margin:13px 0 11px; letter-spacing:.01em }
+.nzLead { background:#123b46; color:#fff; padding:13px 17px; line-height:1.7; font-weight:500; border-radius:6px }
+.nzSteps { margin:.56em 0 .4em }
+.nzSteps>div { display:grid; grid-template-columns:9.1em 1fr; align-items:start; gap:.55em; padding:.7em .15em; border-bottom:1px solid #cddedc }
+.nzSteps dt { font-weight:700; color:#075f59 }
+.nzSteps dd { margin:0 }
+.nzSteps b,.nzAside b { font-weight:700 }
+.nzMemo .nzSheet .nzSub { font-size:1.2em; color:#123644; font-weight:bold; margin:.72em 0 .43em }
+.nzPair,.nzCircles { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.nzPair>div { background:#edf6f3; border-left:3px solid #218270; padding:.75em 1em; font-size:.94em; border-radius:0 6px 6px 0 }
+.nzPair>div:first-child { background:#fcf3ec; border-color:#b04b30 }
+.nzPair strong { display:block; font-weight:700; margin-bottom:.22em; color:#075f59; font-size:1.06em }
+.nzPair>div:first-child strong { color:#a03320 }
+.nzAside { font-size:.925em; margin-top:1em; padding:.7em 1em; background:#f3f6f7; border-radius:6px }
+.nzAside strong { color:#885416; margin-right:.86em }
+.nzCircles { grid-template-columns:repeat(3,1fr); margin-top:.72em }
+.nzCircles>div { display:flex; flex-direction:column; justify-content:center; gap:.4em; align-items:center; text-align:center; font-size:.91em; background:#eef6f5; border-radius:6px; padding:.72em .2em }
+.nzCircles strong { color:#075f59; display:block; font-size:1.1em }
+.nzCircles svg { width:5.6em; height:5.6em; display:block }
+.nzRehearse { margin-top:1em; border-top:1px solid #abcbc6; padding:.78em 1em; background:#eff7f5; border-radius:6px; font-size:.94em }
+.nzRehearse strong { color:#075f59; display:block; margin-bottom:.2em }
+.nzMemo .nzSheet .nzSub { margin-top:1em }
+.nzRefs { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2em 1.1em; color:#4a656c; font-size:.81em; margin-top:1.35em; padding-top:.9em; border-top:1.4px solid #b8d5d0 }
+.nzRefs a { color:#10675f; text-underline-offset:3px; white-space:nowrap; text-decoration:underline; text-decoration-color:#8fb5ad }
+#card[data-panel=memo] { padding:0; width:min(810px,100%); border-radius:16px; background:#e6efee; overscroll-behavior:contain }
+#card .nzBack { position:sticky; top:0; z-index:2; color:white; display:flex; justify-content:space-between; align-items:center; padding:11px 21px; gap:10px; background:#102730 }
+#card .nzBack>span { font-size:13px; color:#bdd1d7 }
+#card .nzBack button { color:#92fada; font-size:14px; padding:7px 14px; min-height:36px; flex-shrink:0 }
+#card .nzSheet { margin:0 auto 10px; border-radius:0; padding:23px 30px; width:100% }
+#card .nzSheet:last-child { margin:0 }
+#card .nzMemo { font-size:14px }
+#card .nzMemo a:focus-visible { outline:2px solid #075f59 }
+@media screen and (max-width:650px) {
+  .nzMemo { font-size:14px }
+  .nzMemo .nzSheet .nzTitle { font-size:1.6em }
+  .nzSheet,#card .nzSheet { padding:18px 16px }
+  .nzSteps>div { grid-template-columns:1fr; gap:2px }
+  .nzPair,.nzCircles { grid-template-columns:1fr }
+  .nzCircles>div { flex-direction:row; justify-content:flex-start; gap:1.25em; padding:1em 1.3em; text-align:left }
+  .nzCircles svg { width:5em; height:5em }
+  .nzKicker { letter-spacing:0 }
+  #card .nzBack { padding:9px 14px }
+  #card .nzBack>span { font-size:11px }
+}
+@page { size:A4 portrait; margin:0 }
+@media print {
+  .nzDocument { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .nzToolbar { display:none }
+  .nzDocument .nzSheet { box-shadow:none; border-radius:0; margin:0; min-height:296.7mm; width:210mm; padding:13mm 14mm 11mm }
+  .nzDocument .nzMemo { font-size:11.1pt; line-height:1.62 }
+  .nzDocument .nzRefs { margin-top:auto }
+  .nzDocument .nzSheet>div:has(+.nzRefs) { margin-bottom:1em }
+  .nzSteps>div,.nzAside,.nzRefs { break-inside:avoid }
+}

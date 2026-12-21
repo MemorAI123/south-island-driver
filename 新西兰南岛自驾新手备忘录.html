@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>新西兰南岛自驾新手备忘录</title><style>/* Shared layout for the in-car reference, offline reading and two A4 sheets. */
+.nzDocument { margin:0; background:#e6efee; color:#132f3c; font-family:"Segoe UI","Microsoft YaHei",sans-serif }
+.nzToolbar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:18px auto; padding:0 12px; width:min(100%,210mm); max-width:100%; box-sizing:border-box; color:#38605f; font-size:14px }
+.nzToolbar button { border:0; padding:9px 15px; background:#0a6057; color:white; border-radius:7px; font:inherit; cursor:pointer }
+.nzMemo { font:15px/1.68 "Segoe UI","Microsoft YaHei",sans-serif; color:#173746; text-align:left; user-select:text; overflow-wrap:anywhere; letter-spacing:0 }
+.nzMemo * { box-sizing:border-box }
+.nzSheet { display:flex; flex-direction:column; width:min(100%,210mm); margin:16px auto; background:#fff; padding:clamp(16px,5.4vw,48px); box-shadow:0 5px 24px #12352f12; border-radius:12px; break-after:page }
+.nzSheet:last-child { break-after:auto }
+.nzKicker { display:flex; justify-content:space-between; gap:5px; align-items:center; font-size:.84em; letter-spacing:.09em; font-weight:700; color:#096a61; border-top:4px solid #10776c; padding-top:10px }
+.nzKicker span:last-child { white-space:nowrap; font:700 .97em "Segoe UI",sans-serif; letter-spacing:.035em }
+.nzMemo .nzSheet .nzTitle { font-size:1.96em; line-height:1.35; color:#123644; font-weight:750; margin:13px 0 11px; letter-spacing:.01em }
+.nzLead { background:#123b46; color:#fff; padding:13px 17px; line-height:1.7; font-weight:500; border-radius:6px }
+.nzSteps { margin:.56em 0 .4em }
+.nzSteps>div { display:grid; grid-template-columns:9.1em 1fr; align-items:start; gap:.55em; padding:.7em .15em; border-bottom:1px solid #cddedc }
+.nzSteps dt { font-weight:700; color:#075f59 }
+.nzSteps dd { margin:0 }
+.nzSteps b,.nzAside b { font-weight:700 }
+.nzMemo .nzSheet .nzSub { font-size:1.2em; color:#123644; font-weight:bold; margin:.72em 0 .43em }
+.nzPair,.nzCircles { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+.nzPair>div { background:#edf6f3; border-left:3px solid #218270; padding:.75em 1em; font-size:.94em; border-radius:0 6px 6px 0 }
+.nzPair>div:first-child { background:#fcf3ec; border-color:#b04b30 }
+.nzPair strong { display:block; font-weight:700; margin-bottom:.22em; color:#075f59; font-size:1.06em }
+.nzPair>div:first-child strong { color:#a03320 }
+.nzAside { font-size:.925em; margin-top:1em; padding:.7em 1em; background:#f3f6f7; border-radius:6px }
+.nzAside strong { color:#885416; margin-right:.86em }
+.nzCircles { grid-template-columns:repeat(3,1fr); margin-top:.72em }
+.nzCircles>div { display:flex; flex-direction:column; justify-content:center; gap:.4em; align-items:center; text-align:center; font-size:.91em; background:#eef6f5; border-radius:6px; padding:.72em .2em }
+.nzCircles strong { color:#075f59; display:block; font-size:1.1em }
+.nzCircles svg { width:5.6em; height:5.6em; display:block }
+.nzRehearse { margin-top:1em; border-top:1px solid #abcbc6; padding:.78em 1em; background:#eff7f5; border-radius:6px; font-size:.94em }
+.nzRehearse strong { color:#075f59; display:block; margin-bottom:.2em }
+.nzMemo .nzSheet .nzSub { margin-top:1em }
+.nzRefs { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2em 1.1em; color:#4a656c; font-size:.81em; margin-top:1.35em; padding-top:.9em; border-top:1.4px solid #b8d5d0 }
+.nzRefs a { color:#10675f; text-underline-offset:3px; white-space:nowrap; text-decoration:underline; text-decoration-color:#8fb5ad }
+#card[data-panel=memo] { padding:0; width:min(810px,100%); border-radius:16px; background:#e6efee; overscroll-behavior:contain }
+#card .nzBack { position:sticky; top:0; z-index:2; color:white; display:flex; justify-content:space-between; align-items:center; padding:11px 21px; gap:10px; background:#102730 }
+#card .nzBack>span { font-size:13px; color:#bdd1d7 }
+#card .nzBack button { color:#92fada; font-size:14px; padding:7px 14px; min-height:36px; flex-shrink:0 }
+#card .nzSheet { margin:0 auto 10px; border-radius:0; padding:23px 30px; width:100% }
+#card .nzSheet:last-child { margin:0 }
+#card .nzMemo { font-size:14px }
+#card .nzMemo a:focus-visible { outline:2px solid #075f59 }
+@media screen and (max-width:650px) {
+  .nzMemo { font-size:14px }
+  .nzMemo .nzSheet .nzTitle { font-size:1.6em }
+  .nzSheet,#card .nzSheet { padding:18px 16px }
+  .nzSteps>div { grid-template-columns:1fr; gap:2px }
+  .nzPair,.nzCircles { grid-template-columns:1fr }
+  .nzCircles>div { flex-direction:row; justify-content:flex-start; gap:1.25em; padding:1em 1.3em; text-align:left }
+  .nzCircles svg { width:5em; height:5em }
+  .nzKicker { letter-spacing:0 }
+  #card .nzBack { padding:9px 14px }
+  #card .nzBack>span { font-size:11px }
+}
+@page { size:A4 portrait; margin:0 }
+@media print {
+  .nzDocument { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+  .nzToolbar { display:none }
+  .nzDocument .nzSheet { box-shadow:none; border-radius:0; margin:0; min-height:296.7mm; width:210mm; padding:13mm 14mm 11mm }
+  .nzDocument .nzMemo { font-size:11.1pt; line-height:1.62 }
+  .nzDocument .nzRefs { margin-top:auto }
+  .nzDocument .nzSheet>div:has(+.nzRefs) { margin-bottom:1em }
+  .nzSteps>div,.nzAside,.nzRefs { break-inside:avoid }
+}
+</style></head>
+    <body class="nzDocument"><div class="nzToolbar"><span>行前或安全停车后阅读</span><button type="button" onclick="window.print()">打印或保存 PDF</button></div>
+    <main><article class="nzMemo" lang="zh-CN"><section class="nzSheet" aria-label="看过后视镜，还要查盲区">
+    <div class="nzKicker"><span>新西兰南岛自驾　/　新手备忘录</span><span>01　/　02</span></div>
+    <h2 class="nzTitle">看过后视镜，还要查盲区</h2>
+    <div class="nzLead">看镜，打灯至少 3 秒。横移前快速回头查同侧盲区，目光回到行驶方向，确认安全再动。</div>
+    <dl class="nzSteps"><div><dt>从左侧路边起步</dt><dd>看内镜、右镜，打右灯。<b>起步前从右肩回头看</b>，让直行车和骑车人先过。等车后再看一遍，别靠刚才的印象并入。</dd></div><div><dt>变道</dt><dd>先找前后都够大的空隙。向左变道看左后方，向右变道看右后方。<b>确认后再移动车身</b>，一次换一条车道，完成后关灯。</dd></div><div><dt>左转和右转</dt><dd>左转前查左后方，防止切到贴着车身直行的自行车。右转前查右后方，留意超车。<b>转入前看清目标道路</b>，留意过街行人。</dd></div><div><dt>靠边和倒车</dt><dd>先读停车牌、箭头和时段，路边黄色虚线处禁停。向左靠边前看镜、打左灯、查左后。倒车前绕车检查，倒车时直接回头看，兼顾车头摆动。看不清就停。</dd></div><div><dt>刹车和跟车</dt><dd>准备减速前留意后车，遇险立即制动。<b>正常至少留 2 秒</b>，雨天至少留 <b>4 秒</b>。前车过路牌后开始数，数完前别到那块牌。</dd></div></dl><h3 class="nzSub">到路口，先读牌再决定要不要停</h3>
+    <div class="nzPair">
+      <div><strong>STOP　完全停稳</strong>在停车线前完全停住，看清各方并让行。即使没车也要停。实际规则未设固定秒数。</div>
+      <div><strong>GIVE WAY　减速让行</strong>必要时停车。T 字口先看信号和标志。无其他控制时，路到尽头的一方让主路车辆。</div>
+    </div><div class="nzAside"><strong>模拟器操作</strong><b>Z / X / C</b> 看左镜、内镜、右镜，再按同键回正。<b>J / K / L</b> 看左后、正后、右后。<b>Q / E</b> 打左灯、右灯。同一动作看一次内镜或相应外镜即可记入，回头单独判定。实际路况有变要重新观察。</div><div class="nzAside"><strong>三秒加练</strong>STOP 从完全停稳起连续计满 3 秒，提前挪动车辆重计。打灯与停车分开计时，关灯或换向后重新计灯。时间够了也要等到安全。</div><div class="nzRehearse"><strong>上车前试一遍　/　从左侧路边驶出</strong><div>按 X 看内镜，再按 X 回正。按 E 打右灯，等满 3 秒。轻点 L 查右后盲区。<b>这时若有车跟上来怎么办？</b> 留在原位让它先过，重新观察后再起步。</div></div>
+    <div class="nzRefs"><strong>新西兰交通局 NZTA</strong><a href="https://www.nzta.govt.nz/driver-licences/sit-a-driving-test/practical-tests/driving-skills-syllabus/7-moving-off-from-the-kerb" target="_blank" rel="noopener noreferrer">路边起步</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/key-driving-skills/using-lanes-correctly" target="_blank" rel="noopener noreferrer">变道</a><a href="https://nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/key-driving-skills/turning" target="_blank" rel="noopener noreferrer">转弯</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/key-driving-skills/giving-signals" target="_blank" rel="noopener noreferrer">打灯</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/key-driving-skills/reversing" target="_blank" rel="noopener noreferrer">倒车</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/stopping-and-parking/where-not-to-park" target="_blank" rel="noopener noreferrer">停车</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/key-driving-skills/following-distance" target="_blank" rel="noopener noreferrer">跟车</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/giving-way/driving-up-to-an-intersection" target="_blank" rel="noopener noreferrer">路口让行</a><a href="https://www.nzta.govt.nz/assets/resources/driver-licence-test-guides/restricted-test-guide.pdf#page=20" target="_blank" rel="noopener noreferrer">路考观察</a></div>
+  </section><section class="nzSheet" aria-label="转过去，仍然靠左">
+    <div class="nzKicker"><span>新西兰南岛自驾　/　新手备忘录</span><span>02　/　02</span></div>
+    <h2 class="nzTitle">转过去，仍然靠左</h2>
+    <div class="nzLead">从停车场出来、休息后重新上路、驶入空旷小路时，先找中线和车道箭头。双向道路上，确认自己在中线左边。</div>
+    <h3 class="nzSub">顺时针走环岛，先看箭头选车道</h3>
+    <div class="nzIntro">入环岛前，让右方驶来、会穿过你路线的车先走。下图从橙点出发，示意常见四岔环岛。</div>
+    <div class="nzCircles"><div><svg viewBox="0 0 100 100" width="80" height="80" aria-hidden="true">
+    <path d="M50 0V100M0 50H100" stroke="#c7dcdb" stroke-width="31"/>
+    <circle cx="50" cy="50" r="37" fill="#c7dcdb"/>
+    <circle cx="50" cy="50" r="13" fill="#f8fbf9" stroke="#81a6a0"/>
+    <path d="M42 94V82Q42 58 18 58H11" stroke="#006b62" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <polygon points="24,50 10,58 24,66" fill="#006b62"/>
+    <circle cx="42" cy="93" r="4.5" fill="#df8229" stroke="white" stroke-width="1.6"/>
+    </svg><div><strong>第一出口左转</strong>进岛前打左灯<br>保持至驶出</div></div><div><svg viewBox="0 0 100 100" width="80" height="80" aria-hidden="true">
+    <path d="M50 0V100M0 50H100" stroke="#c7dcdb" stroke-width="31"/>
+    <circle cx="50" cy="50" r="37" fill="#c7dcdb"/>
+    <circle cx="50" cy="50" r="13" fill="#f8fbf9" stroke="#81a6a0"/>
+    <path d="M42 94V81C42 70 25 69 25 50S42 30 42 19V10" stroke="#006b62" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <polygon points="34,24 42,10 50,24" fill="#006b62"/>
+    <circle cx="42" cy="93" r="4.5" fill="#df8229" stroke="white" stroke-width="1.6"/>
+    </svg><div><strong>直行</strong>入岛不打灯<br>过前一出口打左灯</div></div><div><svg viewBox="0 0 100 100" width="80" height="80" aria-hidden="true">
+    <path d="M50 0V100M0 50H100" stroke="#c7dcdb" stroke-width="31"/>
+    <circle cx="50" cy="50" r="37" fill="#c7dcdb"/>
+    <circle cx="50" cy="50" r="13" fill="#f8fbf9" stroke="#81a6a0"/>
+    <path d="M42 94V81C42 70 25 69 25 50A25 25 0 0 1 72 38Q74 42 84 42H90" stroke="#006b62" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <polygon points="76,34 90,42 76,50" fill="#006b62"/>
+    <circle cx="42" cy="93" r="4.5" fill="#df8229" stroke="white" stroke-width="1.6"/>
+    </svg><div><strong>超过半圈</strong>进岛前打右灯<br>过前一出口换左灯</div></div></div><div class="nzAside"><strong>别抢打左灯</strong>经过前一出口时尽快打左灯。小环岛可能给不满 3 秒，按实际空间尽早示意。模拟加练要求满 3 秒，进岛前先减速。不要为了凑时间误导他人或在岛内急停。</div><dl class="nzSteps"><div><dt>右转穿过对向车道</dt><dd>同等优先权下，右转让对向直行和左转车。留意摩托车可能被大车遮住。转完再确认靠左，别顺手开到对向车道。</dd></div><div><dt>U 形掉头</dt><dd>先确认允许、视野好、空间够。看镜、打右灯，查右后盲区，双向都安全才转。在高速公路（motorway）或有禁掉头标志的地方禁止掉头。</dd></div><div><dt>单车道桥</dt><dd>红圈牌上的小红箭头朝前，先让对向车。蓝牌大白箭头表示己方优先，仍要看清桥上有无车辆。桥没空就等在桥外。</dd></div><div><dt>山路和窄路</dt><dd>弯前减速。没有中线或车道划分、可能迎面会车时，车速要低到能在<b>前方可见畅通距离的一半</b>内停住。风景再好，也先找安全停车处。</dd></div><div><dt>斑马线和校车</dt><dd>斑马线前留意正在等候和已经上横道的行人，停车让行。校车停下让孩子上下车时，<b>两个方向</b>经过都不得超过 <b>20 km/h</b>。</dd></div></dl><div class="nzAside"><strong>模拟路考</strong>本路线最后加练 U 形掉头。新西兰小客车限制驾照路考中，缺少合适的倒车侧方泊位时，考官可改考三点掉头。三点掉头要按要求分步完成，不能用一次 U 形掉头代替。</div>
+    <div class="nzRefs"><strong>新西兰交通局 NZTA</strong><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/key-driving-skills/keeping-left" target="_blank" rel="noopener noreferrer">靠左</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/giving-way/giving-way-at-roundabouts" target="_blank" rel="noopener noreferrer">环岛</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/giving-way/driving-up-to-an-intersection" target="_blank" rel="noopener noreferrer">让行</a><a href="https://nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/key-driving-skills/turning" target="_blank" rel="noopener noreferrer">掉头</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-driving/giving-way/giving-way-on-one-lane-bridges" target="_blank" rel="noopener noreferrer">单车道桥</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-limits/speed-limits" target="_blank" rel="noopener noreferrer">车速</a><a href="https://www.nzta.govt.nz/driving-skills/learn-to-drive/roadcode/general-road-code/about-other-road-users/sharing-the-road/sharing-the-road-with-pedestrians" target="_blank" rel="noopener noreferrer">行人和校车</a><a href="https://www.nzta.govt.nz/assets/resources/driver-licence-test-guides/restricted-test-guide.pdf#page=29" target="_blank" rel="noopener noreferrer">三点掉头</a></div>
+  </section></article></main></body></html>
